@@ -71,7 +71,7 @@ Four more answers come from the same programme:
 
 ### Why the solver is my own
 
-The programme has to run in the browser, for sliders that answer while they move, and on the server, for figures nobody can fake.
+The programme has to run in the browser, for sliders that answer while they move, and on the server, so that no figure in the log comes from a browser.
 A two-phase simplex of under 350 lines does both, with nothing to download.
 Every answer is checked against its own dual before it is returned.
 If the two disagree, that is an error and never a number on screen.
