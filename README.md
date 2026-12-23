@@ -45,7 +45,7 @@ npm run demo     # http://localhost:5199, no Fabric needed
 | The hazard and optimisation model is one package, used by the browser and the server | Sliders answer while you drag them, and a recorded figure cannot be made up by a client |
 | A linear programme, not a risk score | It says how much, until when, and which change helps most. Its answers equal those of [HiGHS](https://highs.dev) on 5,000 random networks |
 | Incidents are written only by server functions | Numbers, person and time come from the server, in one transaction with the log entry |
-| Saved what-ifs are written by the browser | They are private work. A row policy in the database keeps them so |
+| Saved what-ifs are written by the browser | They are private work. A row policy in the data API keeps them so |
 | Every request can be repeated | A lost answer never opens a second incident or adds a second entry. So a call that hangs is simply sent again, and the first answer counts |
 | Unknown is a valid answer | Beyond the reach of the equation, or for a flood, the app says "ask the site" and shows no number |
 

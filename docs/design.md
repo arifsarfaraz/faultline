@@ -101,7 +101,7 @@ The plan is the best possible one, so the loss is the smallest possible for that
 
 Two patterns on purpose.
 An incident is shared evidence, so the server works out its numbers and stamps who and when.
-A saved what-if is private work, so its author writes it directly and the database enforces that it is theirs.
+A saved what-if is private work, so its author writes it directly and a row policy in the data API enforces that it is theirs.
 
 ## Server functions
 
