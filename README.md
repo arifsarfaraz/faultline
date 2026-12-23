@@ -4,7 +4,7 @@
 
 Faultline is a supply-chain disruption control tower that runs as a [Microsoft Fabric App](https://learn.microsoft.com/fabric/apps/overview).
 It reads live earthquakes, storms, floods and volcanoes, works out which sites of a supply network they touch, follows the missing parts through to the finished products, and puts a dollar figure on it.
-Then it helps people act: call the site, enter what they say, and keep a record nobody can rewrite.
+Then it helps people act: call the site, enter what they say, and keep a log that cannot be edited in the app.
 
 **[Open the demo](https://arifsarfaraz.github.io/faultline/)**, no sign-in needed. Start with "Replay Kumamoto, 2016".
 
@@ -14,15 +14,13 @@ The events are real. The e-bike maker and its 28 sites are made up, and labelled
 
 ## What it does
 
-| | |
+| Page | What it is for |
 | --- | --- |
 | **Now** | Live events on a sea chart, the sites they touch, the profit at risk, how long stock lasts and the last day to decide. Nine real earthquakes and typhoons can be replayed against today's network and handled as drills |
 | **What if** | Click to place an earthquake or stop a site. Add stock, another maker or a faster recovery and see the loss move while you drag |
 | **Weak points** | Every site, stopped once. The three suppliers that would hurt most get 5% of the spend, which is why ranking suppliers by spend misses them |
 | **Log** | Who handled what, what the site answered, how the estimate held up |
 | **Method** | Every formula and judgement, and the estimate set against 27 real factory stops |
-
-![An earthquake under the only chip maker: what it costs, until when stock lasts, and the last day to decide](docs/images/now.png)
 
 | Trying out an earthquake, and another maker for the part that runs out | The same chart by night |
 | --- | --- |
@@ -41,18 +39,19 @@ npm run demo     # http://localhost:5199, no Fabric needed
 ## How it works
 
 ```mermaid
-flowchart LR
-  feeds["Public feeds<br/>USGS earthquakes<br/>GDACS storms, floods, volcanoes"]
+flowchart TB
+  feeds["Public feeds: USGS earthquakes,<br/>GDACS storms, floods and volcanoes"]
   subgraph fabric["Fabric App, in your own workspace"]
-    functions["Server functions<br/>refresh, openIncident, updateIncident"]
+    functions["Server functions"]
     sql[("SQL database")]
-    api["Data API<br/>row and field policies"]
-    functions <--> sql --> api
+    api["Data API<br/>with row and field policies"]
   end
-  browser["React app<br/>in the browser"]
+  browser["React app in the browser"]
   feeds --> functions
-  api -- "everything it shows" --> browser
-  browser -- "every change to an incident,<br/>signed in with Entra ID" --> functions
+  functions <--> sql
+  sql --> api
+  api -- "reads" --> browser
+  browser -- "changes" --> functions
 ```
 
 | Decision | Why |
