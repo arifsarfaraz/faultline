@@ -38,21 +38,7 @@ npm run demo     # http://localhost:5199, no Fabric needed
 
 ## How it works
 
-```mermaid
-flowchart TB
-  feeds["Public feeds: USGS earthquakes,<br/>GDACS storms, floods and volcanoes"]
-  subgraph fabric["Fabric App, in your own workspace"]
-    functions["Server functions"]
-    sql[("SQL database")]
-    api["Data API<br/>with row and field policies"]
-  end
-  browser["React app in the browser"]
-  feeds --> functions
-  functions <--> sql
-  sql --> api
-  api -- "reads" --> browser
-  browser -- "changes" --> functions
-```
+![Server functions read the public feeds and store what changed in a SQL database. The React app reads it through a data API and sends every change to an incident back through the server functions](docs/images/how-it-works.svg)
 
 | Decision | Why |
 | --- | --- |

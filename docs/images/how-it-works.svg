@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" role="img" aria-labelledby="title">
+  <title id="title">How data moves through Faultline</title>
+  <style>
+    text { font: 14.5px 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #455760; }
+    .name { font-weight: 600; font-size: 16px; fill: #15232b; }
+    .line { fill: none; stroke: #61727a; stroke-width: 1.6; }
+    .head { fill: #61727a; }
+  </style>
+  <rect x="0.5" y="0.5" width="879" height="285" rx="4" fill="#fcfdfc" stroke="#d5dedc"/>
+  <rect x="232" y="18" width="412" height="182" rx="3" fill="#eaf0ee"/>
+  <text x="252" y="44">Fabric App, in your own workspace</text>
+
+  <path class="line" d="M28 72H852"/>
+  <path class="head" d="M242 72l-10 -5.5v11zM454 72l-10 -5.5v11zM658 72l-10 -5.5v11z"/>
+
+  <text class="name" x="28" y="103">Public feeds</text>
+  <text x="28" y="127">USGS earthquakes,</text>
+  <text x="28" y="148">GDACS storms, floods</text>
+  <text x="28" y="169">and volcanoes</text>
+
+  <text class="name" x="252" y="103">Server functions</text>
+  <text x="252" y="127">Check each record, store</text>
+  <text x="252" y="148">what changed, and keep</text>
+  <text x="252" y="169">the incidents and their log</text>
+
+  <text class="name" x="464" y="103">SQL database</text>
+  <text x="464" y="127">Read through a data API</text>
+  <text x="464" y="148">with rules for each row</text>
+  <text x="464" y="169">and field</text>
+
+  <text class="name" x="668" y="103">React app</text>
+  <text x="668" y="127">Shows the chart and works</text>
+  <text x="668" y="148">out the cost right in the</text>
+  <text x="668" y="169">browser</text>
+
+  <path class="line" d="M740 184V252H326V214"/>
+  <path class="head" d="M326 204l-5.5 10h11z"/>
+  <text x="533" y="240" text-anchor="middle">Every change to an incident, signed in with Entra ID</text>
+</svg>
