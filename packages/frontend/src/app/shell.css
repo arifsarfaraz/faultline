@@ -1,0 +1,204 @@
+.app {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.app.has-note {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+.demo-note {
+  padding: 5px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 26px;
+  padding: 0 14px 0 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+/* Only shows once the Tab key gets to it. */
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: 12px;
+  padding: 6px 14px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+.panel:focus-visible,
+.page:focus-visible {
+  outline-offset: -3px;
+}
+.wordmark {
+  display: flex;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-decoration: none;
+}
+/* The name itself has slipped along a fault. */
+.wordmark span:last-child {
+  position: relative;
+  padding-left: 2.5px;
+  transform: translateY(3.5px);
+}
+.wordmark span:last-child::before {
+  position: absolute;
+  top: -7px;
+  bottom: -3px;
+  left: 0;
+  width: 1.5px;
+  background: var(--exposed);
+  content: '';
+  transform: rotate(9deg);
+}
+.header nav {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.header nav a {
+  display: flex;
+  align-items: center;
+  padding: 2px 10px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header nav a:hover {
+  color: var(--ink);
+}
+.header nav a[aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.feeds {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.feeds i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+.feeds.is-bad i {
+  border: 2px solid var(--ink);
+  background: none;
+}
+.feeds.is-bad {
+  color: var(--ink);
+  font-weight: 600;
+}
+.feed-list {
+  display: grid;
+  gap: 8px;
+}
+.feed-list li {
+  display: grid;
+  gap: 1px;
+}
+.quiet {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.name-form {
+  display: grid;
+  gap: 10px;
+}
+.page {
+  position: relative;
+  overflow-y: auto;
+}
+.page-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 30px 28px 64px;
+}
+.page h1 {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+.lead {
+  max-width: 66ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+.waiting {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .header {
+    position: sticky;
+    top: 0;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 0 10px 0 14px;
+  }
+  .demo-note {
+    padding: 6px 14px;
+  }
+  .header nav {
+    order: 3;
+    width: 100%;
+    height: 40px;
+    margin: 0 -4px;
+  }
+  .header-tools {
+    height: 48px;
+  }
+  .header .who {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .page-inner {
+    padding: 22px 16px 48px;
+  }
+}
+
+@media (forced-colors: active) {
+  .header nav a:not([aria-current]) {
+    border-color: Canvas;
+  }
+}

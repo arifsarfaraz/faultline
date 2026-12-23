@@ -1,0 +1,146 @@
+[
+ {
+  "event": "Kumamoto 2016 M7.0",
+  "key": "usgs:us20005iis",
+  "magnitude": 7,
+  "site": "KMJ",
+  "distanceKm": 13.6,
+  "reachKm": 16.9,
+  "shakemap": 8.0
+ },
+ {
+  "event": "Hualien 2024 M7.4",
+  "key": "usgs:us7000m9g4",
+  "magnitude": 7.4,
+  "site": "HSZ",
+  "distanceKm": 121.2,
+  "reachKm": 127.7,
+  "shakemap": 6.3
+ },
+ {
+  "event": "Hualien 2024 M7.4",
+  "key": "usgs:us7000m9g4",
+  "magnitude": 7.4,
+  "site": "TXG",
+  "distanceKm": 112.3,
+  "reachKm": 119.2,
+  "shakemap": 5.4
+ },
+ {
+  "event": "Hualien 2024 M7.4",
+  "key": "usgs:us7000m9g4",
+  "magnitude": 7.4,
+  "site": "CHW",
+  "distanceKm": 121.7,
+  "reachKm": 128.1,
+  "shakemap": 5.9
+ },
+ {
+  "event": "Hualien 2024 M7.4",
+  "key": "usgs:us7000m9g4",
+  "magnitude": 7.4,
+  "site": "TNN",
+  "distanceKm": 158.2,
+  "reachKm": 163.2,
+  "shakemap": 5.0
+ },
+ {
+  "event": "Meinong 2016 M6.4",
+  "key": "usgs:us20004y6h",
+  "magnitude": 6.4,
+  "site": "TXG",
+  "distanceKm": 143.7,
+  "reachKm": 145.6,
+  "shakemap": 3.9
+ },
+ {
+  "event": "Meinong 2016 M6.4",
+  "key": "usgs:us20004y6h",
+  "magnitude": 6.4,
+  "site": "CHW",
+  "distanceKm": 128.2,
+  "reachKm": 130.3,
+  "shakemap": 4.2
+ },
+ {
+  "event": "Meinong 2016 M6.4",
+  "key": "usgs:us20004y6h",
+  "magnitude": 6.4,
+  "site": "TNN",
+  "distanceKm": 38.4,
+  "reachKm": 44.8,
+  "shakemap": 6.7
+ },
+ {
+  "event": "Chi-Chi 1999 M7.7",
+  "key": "usgs:usp0009eq0",
+  "magnitude": 7.7,
+  "site": "HSZ",
+  "distanceKm": 112.1,
+  "reachKm": 116.9,
+  "shakemap": 7.4
+ },
+ {
+  "event": "Chi-Chi 1999 M7.7",
+  "key": "usgs:usp0009eq0",
+  "magnitude": 7.7,
+  "site": "TXG",
+  "distanceKm": 65.3,
+  "reachKm": 73.1,
+  "shakemap": 7.7
+ },
+ {
+  "event": "Chi-Chi 1999 M7.7",
+  "key": "usgs:usp0009eq0",
+  "magnitude": 7.7,
+  "site": "CHW",
+  "distanceKm": 65.7,
+  "reachKm": 73.6,
+  "shakemap": 7.6
+ },
+ {
+  "event": "Chi-Chi 1999 M7.7",
+  "key": "usgs:usp0009eq0",
+  "magnitude": 7.7,
+  "site": "TNN",
+  "distanceKm": 104.2,
+  "reachKm": 109.3,
+  "shakemap": 6.2
+ },
+ {
+  "event": "Samos-Izmir 2020 M7.0",
+  "key": "usgs:us7000c7y0",
+  "magnitude": 7,
+  "site": "MAN",
+  "distanceKm": 94.3,
+  "reachKm": 96.7,
+  "shakemap": 6.0
+ },
+ {
+  "event": "Cebu 2025 M6.9",
+  "key": "usgs:us6000rdrz",
+  "magnitude": 6.9,
+  "site": "CEB",
+  "distanceKm": 96.2,
+  "reachKm": 96.7,
+  "shakemap": 5.1
+ },
+ {
+  "event": "Kumamoto 2026 M6.8",
+  "key": "usgs:us6000tgb9",
+  "magnitude": 6.8,
+  "site": "KMJ",
+  "distanceKm": 34.6,
+  "reachKm": 35.6,
+  "shakemap": 7.1
+ },
+ {
+  "event": "Kumamoto foreshock 2016 M6.2",
+  "key": "usgs:us20005hzn",
+  "magnitude": 6.2,
+  "site": "KMJ",
+  "distanceKm": 17.0,
+  "reachKm": 19.3,
+  "shakemap": 6.4
+ }
+]

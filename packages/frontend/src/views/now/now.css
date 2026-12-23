@@ -1,0 +1,266 @@
+.workspace {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 470px;
+}
+.workspace-chart {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.panel {
+  position: relative;
+  overflow-y: auto;
+  border-left: 1px solid var(--rule);
+}
+.panel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 26px 40px;
+}
+.panel-inner h1 {
+  font-size: 25px;
+  letter-spacing: -0.01em;
+}
+.panel-inner h2 {
+  font-size: 16.5px;
+}
+.warnings {
+  display: grid;
+  gap: 6px;
+  padding: 12px 26px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.panel-place {
+  margin-top: 3px;
+  color: var(--ink-2);
+}
+.panel-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  justify-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.panel-part > * {
+  max-width: 100%;
+}
+.panel-part > form,
+.panel-part > .trace,
+.panel-part > ul,
+.panel-part > ol {
+  width: 100%;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  margin-bottom: -6px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.headline-number {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.headline-number.is-loss {
+  color: var(--exposed-text);
+}
+.headline > p:last-child {
+  margin-top: 5px;
+  color: var(--ink-2);
+}
+.panel-decide {
+  padding: 11px 14px;
+  background: var(--paper-2);
+}
+.flag {
+  margin-right: 5px;
+  fill: var(--ink);
+  vertical-align: -2px;
+}
+
+.touched {
+  border-bottom: 1px solid var(--rule);
+}
+.touched button {
+  display: grid;
+  width: calc(100% + 20px);
+  grid-template-columns: 16px 1fr auto;
+  align-items: baseline;
+  gap: 1px 8px;
+  margin: 0 -10px;
+  padding: 10px;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+}
+.touched button:hover {
+  background: var(--paper-2);
+}
+.touched-note {
+  grid-column: 2 / -1;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.mark {
+  width: 11px;
+  height: 11px;
+  align-self: center;
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+}
+.mark.is-exposed {
+  border-color: var(--exposed);
+  background: var(--exposed);
+}
+.mark.is-covered {
+  border-color: var(--covered);
+  background: var(--covered);
+}
+.mark.is-unknown {
+  border-color: var(--exposed);
+}
+.mark.is-handled {
+  background: var(--ink-3);
+}
+
+.helps-bar {
+  height: 8px;
+  background: var(--paper-3);
+}
+.helps {
+  display: grid;
+  gap: 12px;
+}
+.helps li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+}
+.helps li > span:first-child,
+.helps em {
+  grid-column: 1 / -1;
+}
+.helps strong {
+  font-weight: 600;
+}
+.helps b {
+  font-weight: 600;
+}
+.helps em {
+  color: var(--ink-3);
+  font-size: 13.5px;
+  font-style: normal;
+}
+.helps-bar i {
+  display: block;
+  height: 100%;
+  background: var(--covered);
+}
+.facts {
+  display: grid;
+  gap: 3px;
+  color: var(--ink-2);
+}
+.facts b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.calls {
+  display: grid;
+  gap: 9px;
+}
+.calls li {
+  display: grid;
+}
+.calls strong {
+  font-weight: 600;
+}
+.calls span {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.message summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.message pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: var(--paper-2);
+  font: inherit;
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chart-key {
+  position: absolute;
+  bottom: 40px;
+  left: 58px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  max-width: calc(100% - 90px);
+  padding: 6px 11px 7px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-size: 13px;
+  pointer-events: none;
+}
+.chart-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.chart-key p {
+  color: var(--ink-3);
+}
+
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+  .panel-inner {
+    padding: 20px 20px 36px;
+  }
+  .warnings {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .workspace {
+    display: block;
+  }
+  .workspace-chart {
+    height: 62vh;
+    min-height: 400px;
+  }
+  .panel {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+  .panel-inner {
+    padding: 18px 16px 40px;
+  }
+  .warnings {
+    padding-inline: 16px;
+  }
+  /* No room for the whole key. That the company is made up stays in sight. */
+  .chart-key {
+    bottom: 34px;
+    left: 52px;
+    padding: 2px 8px 3px;
+  }
+  .chart-key span {
+    display: none;
+  }
+}

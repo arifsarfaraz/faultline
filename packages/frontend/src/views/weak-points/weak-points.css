@@ -1,0 +1,126 @@
+.weak {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 38px;
+}
+.weak h2 {
+  font-size: 21px;
+}
+.weak-note {
+  max-width: 74ch;
+  margin: 6px 0 18px;
+  color: var(--ink-2);
+}
+
+.spend {
+  position: relative;
+}
+.spend svg {
+  display: block;
+  overflow: visible;
+}
+.spend text {
+  fill: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.spend .spend-title {
+  fill: var(--ink-2);
+  font-size: 14px;
+}
+.spend-grid {
+  stroke: var(--rule);
+}
+.spend-axis {
+  stroke: var(--rule-strong);
+}
+.spend-dot {
+  cursor: pointer;
+  fill: var(--covered);
+}
+.spend-dot.is-exposed {
+  fill: var(--exposed);
+}
+.spend-dot circle:last-child {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+.spend-dot .spend-target {
+  fill: transparent;
+}
+.spend .spend-label {
+  fill: var(--ink);
+  font-weight: 600;
+  paint-order: stroke;
+  pointer-events: none;
+  stroke: var(--halo);
+  stroke-linejoin: round;
+  stroke-width: 3.5px;
+}
+
+.weak-table tbody th {
+  width: 30%;
+}
+.weak-table tbody th span,
+.weak-fix span {
+  display: block;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+.weak-days {
+  width: 22%;
+}
+.table .weak-spend {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.weak-days .number {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.weak-bar {
+  display: flex;
+  height: 9px;
+  gap: 2px;
+  margin: 7px 0 4px;
+}
+.weak-bar .is-covered {
+  background: var(--covered);
+}
+.weak-bar .is-lost {
+  background: var(--exposed);
+}
+
+@media (max-width: 760px) {
+  .weak-table tbody th,
+  .weak-days {
+    width: auto;
+  }
+  .weak-table .weak-days,
+  .weak-table .weak-spend,
+  .weak-table .weak-fix {
+    grid-column: 1 / -1;
+  }
+  .weak-table .weak-days {
+    order: 3;
+  }
+  .weak-table .weak-spend {
+    order: 4;
+    font-size: 14px;
+    text-align: left;
+  }
+  .weak-table .weak-spend::before {
+    content: 'Spent with it a year: ';
+  }
+  .weak-table .weak-spend.is-own {
+    display: none;
+  }
+  .weak-table .weak-fix {
+    order: 5;
+    margin-top: 6px;
+  }
+  .weak-table .weak-fix:empty {
+    display: none;
+  }
+}

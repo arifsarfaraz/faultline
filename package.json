@@ -1,0 +1,35 @@
+{
+  "name": "faultline",
+  "description": "A supply-chain disruption control tower on Microsoft Fabric: live hazards, profit at risk, and who is handling it.",
+  "license": "MIT",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run -w @rayfin-app/frontend dev",
+    "demo": "npm run -s -w @rayfin-app/shared build && npm run -w @rayfin-app/frontend demo",
+    "build": "npm run -w @rayfin-app/shared build && node scripts/validate-functions.mjs && npm run -w @rayfin-app/functions build && npm run -w @rayfin-app/data build && npm run -w @rayfin-app/frontend build",
+    "build:fabric": "npm run -w @rayfin-app/shared build && node scripts/validate-functions.mjs && npm run -w @rayfin-app/functions build && npm run -w @rayfin-app/data build && npm run -w @rayfin-app/frontend build:fabric",
+    "build:demo": "npm run -s -w @rayfin-app/shared build && npm run -w @rayfin-app/frontend build:demo",
+    "typecheck": "npm run -w @rayfin-app/shared build && node scripts/validate-functions.mjs && npm run -w @rayfin-app/functions build && tsc -b",
+    "lint": "eslint packages scripts",
+    "test": "npm run -s -w @rayfin-app/shared build && npm run -w @rayfin-app/shared test && npm run -w @rayfin-app/functions test && npm run -w @rayfin-app/frontend test",
+    "validate:functions": "npm run -w @rayfin-app/shared build && node scripts/validate-functions.mjs",
+    "publish:demo": "node scripts/publish-demo.mjs",
+    "deploy": "rayfin up",
+    "deploy:functions": "rayfin up functions deploy"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "^2.1.0",
+    "@microsoft/rayfin-guide": "^2.1.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "~6.0.2",
+    "world-atlas": "^2.0.2"
+  }
+}

@@ -1,0 +1,93 @@
+.outage {
+  position: relative;
+  margin: 4px 0 0;
+}
+.outage svg {
+  display: block;
+  overflow: visible;
+}
+.outage-range {
+  fill: var(--paper-3);
+}
+.outage-range-label,
+.outage-tick {
+  fill: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.outage-area {
+  fill: color-mix(in srgb, var(--exposed) 13%, transparent);
+}
+.outage-line {
+  fill: none;
+  stroke: var(--exposed);
+  stroke-width: 2;
+}
+.outage-track {
+  fill: var(--paper-3);
+}
+.outage-covered {
+  fill: var(--covered);
+}
+.outage-lost {
+  fill: var(--exposed);
+}
+.outage-cursor {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.outage-dot {
+  fill: var(--exposed);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.outage-value {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--halo);
+  stroke-width: 4px;
+}
+.outage-flag {
+  fill: var(--ink);
+}
+.outage-flag-pole,
+.outage-today {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.outage-today {
+  stroke-dasharray: 2 2;
+}
+.outage input {
+  position: absolute;
+  left: -9px;
+  width: calc(100% + 18px);
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  transform: translateY(-50%);
+}
+.outage input::-webkit-slider-thumb {
+  width: 18px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  appearance: none;
+  background: var(--paper);
+}
+.outage input::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.outage-caption {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}

@@ -1,0 +1,30 @@
+.notice {
+  display: grid;
+  min-height: 100%;
+  place-content: center;
+  padding: 24px;
+}
+.notice > div {
+  display: grid;
+  width: min(420px, 100%);
+  gap: 14px;
+  justify-items: start;
+}
+.notice h1 {
+  font-size: 26px;
+}
+.notice p {
+  color: var(--ink-2);
+}
+.notice pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.notice-mark {
+  width: 44px;
+  height: 44px;
+}

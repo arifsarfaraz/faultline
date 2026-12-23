@@ -1,0 +1,72 @@
+.strip {
+  border-top: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.strip ol {
+  display: flex;
+  min-width: 942px;
+}
+.strip li {
+  min-width: 0;
+  flex: 1 1 88px;
+}
+.strip .strip-live {
+  /* Always in reach, however far the past is scrolled. */
+  position: sticky;
+  right: 0;
+  flex: 1.8 1 150px;
+  border-left: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+.strip a {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 46px auto auto;
+  padding: 6px 0 9px;
+  font-size: 13px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.strip svg {
+  width: 100%;
+  height: 46px;
+}
+.strip path {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.strip strong,
+.strip span {
+  overflow: hidden;
+  padding: 0 6px 0 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strip strong {
+  font-weight: 600;
+}
+.strip span {
+  color: var(--ink-3);
+}
+.strip a:hover {
+  background: var(--paper-2);
+}
+.strip a:hover path {
+  stroke: var(--ink);
+}
+.strip a[aria-current] {
+  background: var(--paper-3);
+}
+.strip a[aria-current] path {
+  stroke: var(--exposed);
+  stroke-width: 1.4;
+}
+.strip a[aria-current] span {
+  color: var(--ink-2);
+}
+.strip a:focus-visible {
+  outline-offset: -3px;
+}

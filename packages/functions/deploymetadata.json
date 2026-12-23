@@ -1,0 +1,210 @@
+{
+  "runtime": "TypeScript",
+  "functionsMetadata": [
+    {
+      "name": "refresh",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "refresh"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<RefreshResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "suggestedName",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<UniversalAppSchema> & WithSql",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\n  'refresh',\n  async (\n    suggestedName: string,\n    ctx: RayfinContext<UniversalAppSchema> & WithSql\n  ): Promise<RefreshResult> => {\n    await ensureNetwork(ctx.sql);\n    const [me, feeds] = await Promise.all([\n      ensureProfile(ctx.sql, ctx.user.id, suggestedName),\n      refreshFeeds(ctx.sql),\n    ]);\n    return { me, feeds };\n  },\n  []\n)",
+      "capabilities": [
+        "sql"
+      ]
+    },
+    {
+      "name": "setMyName",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "setMyName"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<SetNameResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "name",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<UniversalAppSchema> & WithSql",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\n  'setMyName',\n  async (\n    name: string,\n    ctx: RayfinContext<UniversalAppSchema> & WithSql\n  ): Promise<SetNameResult> => renameProfile(ctx.sql, ctx.user.id, name),\n  []\n)",
+      "capabilities": [
+        "sql"
+      ]
+    },
+    {
+      "name": "openIncident",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "openIncident"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<OpenIncidentResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "hazardKey",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "siteCode",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "isDrill",
+            "dataType": "boolean",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<UniversalAppSchema> & WithSql",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\n  'openIncident',\n  async (\n    hazardKey: string,\n    siteCode: string,\n    isDrill: boolean,\n    ctx: RayfinContext<UniversalAppSchema> & WithSql\n  ): Promise<OpenIncidentResult> => {\n    const me = await ensureProfile(ctx.sql, ctx.user.id);\n    return openIncident(ctx.sql, me, hazardKey, siteCode, isDrill);\n  },\n  []\n)",
+      "capabilities": [
+        "sql"
+      ]
+    },
+    {
+      "name": "updateIncident",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "updateIncident"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<UpdateIncidentResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "entryId",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "incidentId",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "version",
+            "dataType": "number",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "note",
+            "dataType": "string | null",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "days",
+            "dataType": "number | null",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<UniversalAppSchema> & WithSql",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\n  'updateIncident',\n  async (\n    entryId: string,\n    incidentId: string,\n    version: number,\n    action: string,\n    note: string | null,\n    days: number | null,\n    ctx: RayfinContext<UniversalAppSchema> & WithSql\n  ): Promise<UpdateIncidentResult> => {\n    const me = await ensureProfile(ctx.sql, ctx.user.id);\n    return updateIncident(ctx.sql, me, {\n      entryId,\n      incidentId,\n      version,\n      action,\n      note,\n      days,\n    });\n  },\n  []\n)",
+      "capabilities": [
+        "sql"
+      ]
+    }
+  ],
+  "packageVersions": {
+    "@microsoft/fabric-user-data-functions": "2.1.0"
+  },
+  "workerCapabilities": [
+    "secrets-endpoint"
+  ]
+}

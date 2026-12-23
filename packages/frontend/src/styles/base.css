@@ -1,0 +1,280 @@
+@import '@fontsource-variable/sofia-sans/index.css';
+@import '@fontsource-variable/sofia-sans/wght-italic.css';
+
+/*
+  A printed sea chart by day, a dimmed bridge display by night.
+  Blue means stock and other makers cover it. Magenta, which charts keep for
+  hazards, means sales would be lost. Nothing else on screen uses either.
+*/
+:root {
+  color-scheme: light;
+  --paper: #fcfdfc;
+  --paper-2: #f2f6f5;
+  --paper-3: #e5ecea;
+  --ink: #15232b;
+  --ink-2: #455760;
+  --ink-3: #61727a;
+  --rule: #d5dedc;
+  --rule-strong: #8fa0a6;
+  --covered: #0b77b0;
+  --covered-text: #0a6595;
+  --covered-wash: #dfeef6;
+  --exposed: #c01f6c;
+  --exposed-text: #a81860;
+  --exposed-wash: #fae5ee;
+  --water: #5790a8;
+  --halo: rgba(252, 253, 252, 0.92);
+  --focus: #0b77b0;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #10191f;
+  --paper-2: #17232b;
+  --paper-3: #20303a;
+  --ink: #dde6e8;
+  --ink-2: #a9b8bd;
+  --ink-3: #8798a0;
+  --rule: #293841;
+  --rule-strong: #566a74;
+  --covered: #46a8e0;
+  --covered-text: #6bbbe9;
+  --covered-wash: #13303f;
+  --exposed: #dc4a92;
+  --exposed-text: #f07db3;
+  --exposed-wash: #3a1829;
+  --water: #4d7d92;
+  --halo: rgba(16, 25, 31, 0.9);
+  --focus: #6bbbe9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Sofia Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* A scrolling area must be `position: relative`, or these stretch the page. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.number {
+  font-variant-numeric: tabular-nums;
+}
+.is-exposed-text {
+  color: var(--exposed-text);
+}
+.is-covered-text {
+  color: var(--covered-text);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+.button.is-primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.button.is-primary:hover:not(:disabled) {
+  background: var(--ink-2);
+}
+.button:disabled {
+  opacity: 0.5;
+}
+.text-button {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.text-button:hover {
+  text-decoration-color: currentcolor;
+}
+.icon-button {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 3px;
+}
+.icon-button:hover {
+  background: var(--paper-2);
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field > span {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.field input:not([type='range']),
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.field textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+.problem {
+  padding: 9px 12px;
+  border-left: 3px solid var(--exposed);
+  background: var(--paper-2);
+  font-size: 14.5px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 9px 20px 9px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.table thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+.table tbody th {
+  font-weight: 600;
+}
+.table a {
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.table a:hover {
+  text-decoration-color: currentcolor;
+}
+.table .is-money {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.table td.is-money {
+  font-weight: 600;
+}
+/* On a phone each row becomes a small card. */
+@media (max-width: 760px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .table th,
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* High-contrast mode recolours everything. These colours are the data. */
+@media (forced-colors: active) {
+  .mark,
+  .cost-bar,
+  .helps-bar,
+  .lost-bikes-bar,
+  .method-bar,
+  .track-key i,
+  .track-plot,
+  .weak-bar {
+    forced-color-adjust: none;
+  }
+}

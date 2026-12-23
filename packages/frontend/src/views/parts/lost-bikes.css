@@ -1,0 +1,23 @@
+.lost-bikes {
+  display: grid;
+  gap: 6px;
+}
+.lost-bikes li {
+  display: grid;
+  grid-template-columns: 58px 1fr 116px;
+  align-items: center;
+  gap: 10px;
+}
+.lost-bikes b {
+  font-weight: 600;
+  text-align: right;
+}
+.lost-bikes-bar {
+  height: 8px;
+  background: var(--paper-3);
+}
+.lost-bikes-bar i {
+  display: block;
+  height: 100%;
+  background: var(--exposed);
+}

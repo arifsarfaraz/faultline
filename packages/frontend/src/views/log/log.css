@@ -1,0 +1,109 @@
+.log-list {
+  position: relative;
+  overflow-y: auto;
+  padding: 26px 28px 56px;
+}
+.log-list h1,
+.log-empty h1 {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+.log-list h2 {
+  margin: 28px 0 4px;
+  font-size: 19px;
+}
+.log-list .problem {
+  margin-top: 14px;
+}
+.log-none {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.log-empty .button {
+  margin-top: 20px;
+}
+.log-table tbody tr {
+  position: relative;
+}
+.log-table tbody tr:hover,
+.log-table tbody tr.is-shown {
+  background: var(--paper-2);
+}
+.log-table th:first-child {
+  padding-left: 12px;
+}
+.log-table th:last-child,
+.log-table td:last-child {
+  padding-right: 12px;
+}
+/* The whole row opens the incident. */
+.log-table tbody a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.log-table tbody th span {
+  display: block;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+.log-facts {
+  display: grid;
+  gap: 5px;
+}
+.log-facts > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+}
+.log-facts dt {
+  color: var(--ink-2);
+}
+.log-facts dd {
+  font-weight: 600;
+}
+.log .log-back {
+  display: none;
+}
+
+/* One thing at a time on a phone: the list, or the incident. */
+@media (max-width: 900px) {
+  .log-list {
+    padding: 20px 16px 40px;
+  }
+  .log .log-back {
+    display: inline-flex;
+  }
+  .log.has-wanted .log-list,
+  .log:not(.has-wanted) .panel {
+    display: none;
+  }
+  .log .panel {
+    border-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .log-table tbody tr {
+    grid-template-columns: auto auto 1fr auto;
+    gap: 2px 14px;
+  }
+  .log-table tbody tr.is-shown {
+    background: none;
+  }
+  .log-table th:first-child {
+    grid-area: 1 / 1 / 2 / 4;
+    padding-left: 0;
+  }
+  .log-table tbody td {
+    grid-row: 2;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+  .log-table tbody td.is-money {
+    grid-area: 1 / 4;
+    padding: 0;
+    color: var(--ink);
+    font-size: inherit;
+  }
+}
