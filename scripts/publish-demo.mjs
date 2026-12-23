@@ -10,6 +10,11 @@ const root = resolve(import.meta.dirname, '..');
 const demo = resolve(root, 'packages/frontend/dist-demo');
 const git = (args, options) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', ...options }).trim();
+const push = (what) =>
+  execFileSync('git', ['push', '--force', 'origin', what], {
+    cwd: root,
+    stdio: 'inherit',
+  });
 
 if (git(['status', '--porcelain', '--untracked-files=no'])) {
   console.error('Commit your changes first, so the demo matches a commit.');
@@ -37,7 +42,5 @@ rmSync(index, { force: true });
 
 const source = git(['rev-parse', '--short', 'HEAD']);
 const commit = git(['commit-tree', tree, '-m', `Demo built from ${source}`]);
-git(['push', '--force', 'origin', `${commit}:refs/heads/gh-pages`], {
-  stdio: 'inherit',
-});
+push(`${commit}:refs/heads/gh-pages`);
 console.log(`Published the demo of ${source}.`);
