@@ -2,12 +2,12 @@ import { findReplay, type Hazard, type LonLat } from '@rayfin-app/shared';
 import { useMemo } from 'react';
 
 import { go, hrefTo, useRoute } from '@/app/router';
-import { useHazards, useIncidents, useNetwork } from '@/backend/queries';
+import { useHazards, useIncidents, useNetwork, useRefresh } from '@/backend/queries';
 import { Chart, type EventOnChart, type QuakeDot } from '@/chart/Chart';
 import { siteMarks } from '@/chart/site-marks';
 import { boxAround } from '@/chart/view';
 import { readSituation, supplyFlow, type KnownHazard } from '@/model/situation';
-import { eventName, eventNote, touchedNote } from '@/model/words';
+import { eventName, eventNote, feedGaps, touchedNote } from '@/model/words';
 import { ago, listOf } from '@/ui/format';
 import { useNow } from '@/ui/use-now';
 
@@ -26,6 +26,7 @@ export function NowView() {
   const net = useNetwork();
   const events = useHazards();
   const log = useIncidents();
+  const check = useRefresh();
   const { hazards: live } = events;
   const { incidents } = log;
   const wantedEvent = params.get('event');
@@ -121,10 +122,18 @@ export function NowView() {
     return boxAround([replay, ...hit, ...waiting].map(at), 3)!;
   }, [net, replay]);
 
-  const warnings = [
-    wantedEvent && !replay
-      ? 'The link names an event this app does not know. Here is the live picture instead.'
-      : null,
+  const state = events.isLoadingError
+    ? // What was read before stays when reading it again fails.
+      'failed'
+    : events.isPending || log.isPending
+      ? 'reading'
+      : 'ready';
+  const silent = check.isError
+    ? ['The feeds could not be checked, so a new event would be missing here.']
+    : feedGaps(check.data?.feeds ?? []);
+  // What this page may lack. While there is any, it never says all is clear.
+  const gaps = [
+    ...(state === 'ready' && !replay ? silent : []),
     log.isLoadingError
       ? 'Incidents could not be read, so any that are open are missing here. The app tries again by itself.'
       : null,
@@ -132,6 +141,13 @@ export function NowView() {
       ? `The area of ${listOf(situation.unread.map((h) => h.title))} could not be read, so a site inside it would be missing here.`
       : null,
   ].filter((text) => text !== null);
+  const warnings =
+    wantedEvent && !replay
+      ? [
+          'The link names an event this app does not know. Here is the live picture instead.',
+          ...gaps,
+        ]
+      : gaps;
 
   return (
     <main className="workspace">
@@ -173,14 +189,8 @@ export function NowView() {
             situation={situation}
             replay={replay}
             hazards={hazards}
-            // What was read before stays when reading it again fails.
-            state={
-              events.isLoadingError
-                ? 'failed'
-                : events.isPending || log.isPending
-                  ? 'reading'
-                  : 'ready'
-            }
+            state={state}
+            hasGaps={gaps.length > 0}
             onSelect={select}
           />
         )}

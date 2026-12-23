@@ -11,7 +11,6 @@ import {
   useQueryClient,
   useSuspenseQuery,
 } from '@tanstack/react-query';
-import { useEffect } from 'react';
 
 import { useConnection } from './context';
 import type { LiveHazard, ScenarioDraft, UpdateRequest } from './types';
@@ -69,17 +68,28 @@ export function useHazards() {
 export function useRefresh() {
   const { backend, suggestedName } = useConnection();
   const client = useQueryClient();
-  const query = useQuery({
+  return useQuery({
     queryKey: ['refresh'],
-    queryFn: () => backend.refresh(suggestedName),
+    queryFn: async () => {
+      const last = client.getQueryData<RefreshResult>(['refresh']);
+      const result = await backend.refresh(suggestedName);
+      // Here, not in an effect: that would run once for every component that asks.
+      if (readTimes(result) !== readTimes(last)) void readEventsAgain(client);
+      return result;
+    },
     refetchInterval: 5 * MINUTE,
     staleTime: 4 * MINUTE,
   });
-  const latest = query.data?.feeds.map((f) => f.succeededAt).join();
-  useEffect(() => {
-    if (latest) void client.invalidateQueries({ queryKey: ['hazards'] });
-  }, [client, latest]);
-  return query;
+}
+
+const readTimes = (result?: RefreshResult) =>
+  result?.feeds.map((feed) => feed.succeededAt).join();
+
+async function readEventsAgain(client: QueryClient) {
+  const events = client.getQueryCache().find({ queryKey: ['hazards'] });
+  // A first read still on its way may have left before the new ones were stored.
+  if (events?.state.data === undefined) await events?.promise?.catch(() => null);
+  await client.invalidateQueries({ queryKey: ['hazards'] });
 }
 
 /** Live incidents and drills together. */

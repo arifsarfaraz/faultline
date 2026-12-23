@@ -5,6 +5,13 @@ import { describe, expect, it } from 'vitest';
 import { demoBackend } from '@/backend/demo-backend';
 import { details, incidentCard, nearKumamoto, net, quake, visit } from '@/test/visit';
 
+/** A promise, and the way to keep it. */
+function later() {
+  let keep = () => {};
+  const promise = new Promise<void>((resolve) => (keep = resolve));
+  return { promise, keep };
+}
+
 describe('the live picture', () => {
   it('lists every site an earthquake touches, the costliest first', async () => {
     visit('#/now', demoBackend({ hazards: [quake()] }));
@@ -34,7 +41,7 @@ describe('the live picture', () => {
       hazards: () =>
         new Promise((resolve) => setTimeout(() => resolve(real.hazards()), 120)),
     });
-    expect(await screen.findByText(/No event is near it now/)).toBeVisible();
+    expect(await screen.findByText(/No known event is near it now/)).toBeVisible();
     expect(
       await screen.findByRole('link', { name: /Magnitude 7\.0, 9 km S of Hsinchu/ })
     ).toBeVisible();
@@ -51,18 +58,22 @@ describe('the live picture', () => {
     expect(
       await screen.findByText(/Incidents could not be read/, undefined, { timeout: 6000 })
     ).toBeVisible();
+    expect(screen.queryByText('Nothing has touched your sites')).toBeNull();
   });
 
   it('keeps what it has when reading it again fails', async () => {
     const real = demoBackend({ hazards: [quake()] });
+    const feeds = later();
     let reads = 0;
     visit('#/now', {
       ...real,
       hazards: () =>
         reads++ === 0 ? real.hazards() : Promise.reject(new Error('HTTP Error 502')),
+      refresh: (name) => feeds.promise.then(() => real.refresh(name)),
     });
     expect(await screen.findByRole('heading', { name: /sites touched/ })).toBeVisible();
     // The answer from the feeds makes it read again. Three tries take 2.1 seconds.
+    feeds.keep();
     await waitFor(() => expect(reads).toBe(4), { timeout: 6000 });
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(screen.getByRole('heading', { name: /sites touched/ })).toBeVisible();
@@ -139,6 +150,7 @@ describe('the live picture', () => {
       expect(
         await screen.findByText(/area of Cyclone Test could not be read/)
       ).toBeVisible();
+      expect(screen.queryByText('Nothing has touched your sites')).toBeNull();
     });
   });
 
@@ -154,23 +166,100 @@ describe('the live picture', () => {
     ).toBeVisible();
   });
 
-  it('says which feed is not answering', async () => {
-    const at = new Date().toISOString();
-    const feed = (change: Partial<FeedReport>): FeedReport => ({
-      source: 'usgs',
-      status: 'ok',
-      checkedAt: at,
-      succeededAt: at,
-      itemCount: 1,
-      message: null,
-      ...change,
+  it('reads the events again once when the feeds brought something new', async () => {
+    const real = demoBackend({ hazards: [quake()] });
+    const feeds = later();
+    let reads = 0;
+    visit('#/now', {
+      ...real,
+      hazards: () => {
+        reads += 1;
+        return real.hazards();
+      },
+      refresh: (name) => feeds.promise.then(() => real.refresh(name)),
     });
-    visit(
-      '#/now',
-      demoBackend({
-        feeds: async () => [feed({}), feed({ source: 'gdacs', status: 'failed' })],
-      })
-    );
-    expect(await screen.findByText('GDACS not answering')).toBeVisible();
+    expect(await screen.findByRole('heading', { name: /sites touched/ })).toBeVisible();
+    expect(reads).toBe(1);
+    feeds.keep();
+    expect(await screen.findByText(/^Checked/)).toBeVisible();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(reads).toBe(2);
+  });
+
+  it('reads them again even when the first read is still on its way', async () => {
+    const real = demoBackend({ hazards: [quake()] });
+    const feeds = later();
+    let reads = 0;
+    visit('#/now', {
+      ...real,
+      hazards: async () => {
+        reads += 1;
+        if (reads > 1) return real.hazards();
+        // It leaves before the server stores the earthquake, and arrives after.
+        feeds.keep();
+        await screen.findByText(/^Checked/);
+        return [];
+      },
+      refresh: (name) => feeds.promise.then(() => real.refresh(name)),
+    });
+    expect(await screen.findByRole('heading', { name: /sites touched/ })).toBeVisible();
+    expect(reads).toBe(2);
+  });
+
+  describe('when a feed is not answering', () => {
+    const far = quake({ lat: -20, lon: 160 });
+    const at = new Date().toISOString();
+    const feeds = (silent: string) => async (): Promise<FeedReport[]> =>
+      ['gdacs', 'usgs'].map((source) => ({
+        source,
+        status: source === silent ? 'failed' : 'ok',
+        checkedAt: at,
+        succeededAt: source === silent ? null : at,
+        itemCount: 1,
+        message: null,
+      }));
+
+    it.each([
+      ['usgs', 'USGS', 'earthquake'],
+      ['gdacs', 'GDACS', 'storm, flood or volcano'],
+    ])('does not call it clear without %s', async (source, name, missing) => {
+      visit('#/now', demoBackend({ hazards: [far], feeds: feeds(source) }));
+      expect(await screen.findByText(`${name} not answering`)).toBeVisible();
+      expect(
+        await screen.findByText(
+          `${name} is not answering, so a new ${missing} would be missing here.`
+        )
+      ).toBeVisible();
+      expect(
+        screen.getByRole('heading', { name: 'No known event has touched your sites' })
+      ).toBeVisible();
+      expect(screen.queryByText('Nothing has touched your sites')).toBeNull();
+    });
+
+    it('does not call it clear when the feeds could not be checked', async () => {
+      visit('#/now', {
+        ...demoBackend({ hazards: [far] }),
+        refresh: () => Promise.reject(new Error('HTTP Error 502')),
+      });
+      expect(
+        await screen.findByText(/^The feeds could not be checked/, undefined, { timeout: 6000 })
+      ).toBeVisible();
+      expect(screen.queryByText('Nothing has touched your sites')).toBeNull();
+    });
+
+    it('leaves a replay alone, which needs no feed', async () => {
+      visit('#/now?event=usgs%3Aus20005iis', demoBackend({ feeds: feeds('usgs') }));
+      expect(await screen.findByText('USGS not answering')).toBeVisible();
+      expect(await screen.findByText('$9.8M lost profit')).toBeVisible();
+      expect(screen.queryByText(/would be missing here/)).toBeNull();
+    });
+  });
+
+  it('does not call it clear before any earthquake was read', async () => {
+    visit('#/now', demoBackend({ hazards: [] }));
+    expect(
+      await screen.findByRole('heading', { name: 'No known event has touched your sites' })
+    ).toBeVisible();
+    expect(screen.getByText('No earthquake data has been read yet.')).toBeVisible();
   });
 });

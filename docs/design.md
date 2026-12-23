@@ -16,7 +16,7 @@ The company in it is made up. The events are real.
 
 | Step | How | Trust it because |
 | --- | --- | --- |
-| Hazard | USGS earthquakes of M4.5 and more, 7 days. GDACS cyclones, floods and volcanoes with their outlines | Both are public feeds of record. If one fails, its last good data stays and the header says so |
+| Hazard | USGS earthquakes of M4.5 and more, 7 days. GDACS cyclones, floods and volcanoes with their outlines | Both are public feeds of record. If one fails, its last good data stays, and the page says what could be missing instead of calling it clear |
 | Shaking at a site | Allen, Wald and Worden (2012), hypocentral form, with its published spread. M5.0 to 7.9 within 300 km, no figure outside that | Equal to the OpenQuake reference tables, compared once outside this repository. Against 16 pairs of site and ShakeMap: median error 0.4 of an intensity unit, never more than 1 |
 | Days down | The site's rebuild time × a share for that intensity, one standard deviation either way, in whole days | A judgement, and shown as one. Against 27 documented factory stops, 21 agree with the range, and the likely figure is typically 2.3 times off |
 | Lost profit | A linear programme over parts, stock and capacity | Same answers as HiGHS on 5,000 random networks |

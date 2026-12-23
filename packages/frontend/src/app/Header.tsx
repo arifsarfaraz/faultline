@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { useRefresh, useSetMyName } from '@/backend/queries';
 import { useConnection } from '@/backend/context';
 import { useTheme } from '@/hooks/theme.context';
+import { feedWords } from '@/model/words';
 import { ago, plural } from '@/ui/format';
 import { Popover } from '@/ui/Popover';
 import { useNow } from '@/ui/use-now';
@@ -70,11 +71,6 @@ function SkipLink() {
   );
 }
 
-const FEED_NAMES: Record<string, { name: string; what: string }> = {
-  usgs: { name: 'USGS', what: 'earthquakes from the last 7 days' },
-  gdacs: { name: 'GDACS', what: 'storms, floods and volcanoes' },
-};
-
 function Feeds() {
   const { data, isError, isPending } = useRefresh();
   const now = useNow();
@@ -89,7 +85,7 @@ function Feeds() {
     : isError
       ? 'Feeds not checked'
       : failed.length > 0
-        ? `${failed.map((f) => FEED_NAMES[f.source]?.name ?? f.source).join(' and ')} not answering`
+        ? `${failed.map((f) => feedWords(f.source).name).join(' and ')} not answering`
         : `Checked ${ago(oldest, now)}`;
   return (
     <Popover
@@ -121,13 +117,13 @@ function Feeds() {
 
 function FeedLine({ feed }: { feed: FeedReport }) {
   const now = useNow();
-  const known = FEED_NAMES[feed.source];
+  const { name, what } = feedWords(feed.source);
   return (
     <li>
-      <strong>{known?.name ?? feed.source}</strong>
+      <strong>{name}</strong>
       <span>
         {feed.status === 'ok'
-          ? `${plural(feed.itemCount, 'event')}: ${known?.what ?? 'hazards'}. Checked ${ago(feed.checkedAt, now)}.`
+          ? `${plural(feed.itemCount, 'event')}: ${what}. Checked ${ago(feed.checkedAt, now)}.`
           : `${feed.message ?? 'Not answering.'} ${
               feed.succeededAt
                 ? `Showing events from ${ago(feed.succeededAt, now)}.`

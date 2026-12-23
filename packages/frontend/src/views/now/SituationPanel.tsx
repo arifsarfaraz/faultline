@@ -45,6 +45,8 @@ interface SituationPanelProps {
   replay: Replay | null;
   hazards: readonly KnownHazard[];
   state: 'reading' | 'failed' | 'ready';
+  /** Something could not be read, as the warnings above the panel say. */
+  hasGaps: boolean;
   onSelect: (site: string) => void;
 }
 
@@ -211,7 +213,7 @@ function figureOf({ state, estimate }: TouchedSite): string {
 }
 
 /** Nothing to do. What came closest, and what this page is for. */
-function Calm({ net, situation, hazards, onSelect }: SituationPanelProps) {
+function Calm({ net, situation, hazards, hasGaps, onSelect }: SituationPanelProps) {
   const now = useNow();
   const { sites } = net.network;
   const { touched } = situation;
@@ -237,7 +239,9 @@ function Calm({ net, situation, hazards, onSelect }: SituationPanelProps) {
         <h1>
           {touched.length > 0
             ? 'Every touched site is dealt with'
-            : 'Nothing has touched your sites'}
+            : hasGaps || quakes.length === 0
+              ? 'No known event has touched your sites'
+              : 'Nothing has touched your sites'}
         </h1>
       </header>
       {touched.length > 0 ? (

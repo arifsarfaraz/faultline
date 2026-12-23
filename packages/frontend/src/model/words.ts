@@ -1,6 +1,7 @@
 import {
   INTENSITY_RANGE,
   numeral,
+  type FeedReport,
   type Hazard,
   type IncidentEntryRecord,
   type IncidentRecord,
@@ -12,6 +13,33 @@ import {
 
 import type { KnownHazard, TouchedSite } from '@/model/situation';
 import { date, dayRange, days, km, listOf, lowerFirst, money, percent } from '@/ui/format';
+
+const FEEDS: Record<string, { name: string; what: string; one: string }> = {
+  usgs: {
+    name: 'USGS',
+    what: 'earthquakes from the last 7 days',
+    one: 'earthquake',
+  },
+  gdacs: {
+    name: 'GDACS',
+    what: 'storms, floods and volcanoes',
+    one: 'storm, flood or volcano',
+  },
+};
+
+export const feedWords = (source: string) =>
+  FEEDS[source] ?? { name: source, what: 'hazards', one: 'event' };
+
+/** What the live picture would miss while a feed is silent. */
+export function feedGaps(feeds: readonly FeedReport[]): string[] {
+  return feeds
+    .filter((feed) => feed.status === 'failed')
+    .map((feed) => feedWords(feed.source))
+    .map(
+      ({ name, one }) =>
+        `${name} is not answering, so a new ${one} would be missing here.`
+    );
+}
 
 /** Everyday words USGS uses for each intensity. */
 const STRENGTH = [

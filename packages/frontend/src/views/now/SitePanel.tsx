@@ -125,7 +125,7 @@ export function SitePanel({ net, site, touched, isDrill, onClose }: SitePanelPro
         <p className="panel-event">
           {isDrill
             ? 'This event did not touch it. If it stopped anyway:'
-            : 'No event is near it now. If it stopped anyway:'}
+            : 'No known event is near it now. If it stopped anyway:'}
         </p>
       )}
 
